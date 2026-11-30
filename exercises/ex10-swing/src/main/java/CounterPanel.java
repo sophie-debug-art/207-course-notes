@@ -3,6 +3,8 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 /**
  * Exercise (Chapter 4: GUIs with Swing) — handling button clicks.
@@ -19,7 +21,6 @@ import javax.swing.SwingUtilities;
  * Relevant reading: 4.3 Handling button clicks.
  */
 public class CounterPanel extends JPanel {
-
   private int count = 0;
   private final JButton button = new JButton("Click me");
   private final JLabel label = new JLabel("Count: 0");
@@ -32,9 +33,21 @@ public class CounterPanel extends JPanel {
     //       button.addActionListener(...)). When the button is clicked, its
     //       actionPerformed should increment `count` and then call
     //       label.setText("Count: " + count) so the label shows the new total.
+
+      // using built in addactionlistener method that create new instance
+      // that will override actionPerformed() method to increase the count and update label
+      button.addActionListener(new ActionListener() {
+          @Override
+          public void actionPerformed(ActionEvent e) {
+              count = count + 1;
+              label.setText("Count: " + count);
+          }
+      });
+
   }
 
-  /**
+
+    /**
    * Returns the button, so tests (and you) can click it.
    *
    * @return the button

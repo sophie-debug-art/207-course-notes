@@ -1,5 +1,6 @@
 import java.util.Collections;
 import java.util.Iterator;
+import java.util.NoSuchElementException;
 
 /**
  * Exercise (Chapter 7: Collections) — making a class {@code Iterable}.
@@ -16,8 +17,11 @@ import java.util.Iterator;
  *
  * Relevant reading: Chapter 7. Collections.
  */
-public class Week implements Iterable<String> {
 
+
+// WEEK class implements the default Iterable<String> interface
+public class Week implements Iterable<String> {
+  private int index = 0;
   private final String[] days = {
     "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
   };
@@ -32,8 +36,11 @@ public class Week implements Iterable<String> {
     return days[i];
   }
 
+
   @Override
+  // Overriding the default iterator() method from the implemented interface
   public Iterator<String> iterator() {
+
     // TODO: return an Iterator<String> that yields days[0], days[1], ... in
     //       order. The usual approach is a small (nested) class that implements
     //       Iterator<String>:
@@ -41,13 +48,36 @@ public class Week implements Iterable<String> {
     //         - next() returns the next day and advances, or throws
     //           java.util.NoSuchElementException if none remain.
     //       Replace the empty iterator below with an instance of your class.
-    return Collections.emptyIterator();
+    return new RealIterator();
+    // counts as an Iterator because RealIterator implements it!!
   }
 
+  // nested class within WEEK that also implements iterator and overrides it
+  // It is nested so that it can access the days array inside week
+  class RealIterator implements Iterator<String> {
+    private int index = 0;
+    @Override
+    public boolean hasNext() {
+      if (index < days.length) {
+        return true;
+      }
+      return false;
+    }
+
+    public String next() {
+      if (!hasNext()) {
+        throw new java.util.NoSuchElementException();
+      }
+      return days[index++]; // returns the current value then increments (index = index + 1)
+    }
+  }
+
+
+  // Still inside WEEK, here is where the actual iteration through the week happens!
   /** Prints each day of the week, one per line. */
   public static void main(String[] args) {
     Week week = new Week();
-    for (String day : week) {
+    for (String day : week) { //THE ITERATION!! This is why index++ was necessary
       System.out.println(day);
     }
   }
